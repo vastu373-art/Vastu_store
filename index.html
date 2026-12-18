@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="VASTU — Home Decor, Lighting and Living">
+<title>VASTU | Home Decor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="config.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">V</span><span>VASTU<small>HOME • LIVING • DECOR</small></span></a>
+  <nav><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="head-actions"><button id="cartOpen" class="outline">Cart <b id="cartCount">0</b></button><button id="menuBtn" class="menu">☰</button></div>
+</header>
+<section class="hero">
+ <div class="hero-copy"><p class="eyebrow">A HOME THAT FEELS LIKE YOU</p><h1>Make room for<br><em>beautiful living.</em></h1>
+ <p>Thoughtful decor pieces to make every corner feel special.</p><a class="btn" href="#shop">Explore collection</a></div>
+ <div class="hero-art"><div class="art-circle"></div><div class="art-card"><span>VASTU</span><b>Details make<br>a home.</b><small>CURATED FOR YOUR SPACE</small></div></div>
+</section>
+<section class="trust"><span>✦ Thoughtful design</span><span>✦ Easy ordering</span><span>✦ COD available</span></section>
+<main id="shop" class="section">
+ <div class="section-head"><div><p class="eyebrow">THE COLLECTION</p><h2>Find your finishing touch</h2></div><div class="filters"><input id="search" placeholder="Search products…"><select id="category"><option value="">All categories</option></select></div></div>
+ <div id="products" class="products"><p class="muted">Products are loading…</p></div>
+</main>
+<section id="about" class="about"><p class="eyebrow">OUR APPROACH</p><h2>Small details.<br><em>Meaningful spaces.</em></h2><p>VASTU brings together home accents and everyday pieces that add warmth, character and comfort to your space.</p></section>
+<footer id="contact"><div><a class="brand light" href="#"><span class="brand-mark">V</span><span>VASTU<small>HOME • LIVING • DECOR</small></span></a><p>Make your space feel like home.</p></div><div><b>Contact</b><p id="footerPhone">Contact number will appear here</p><a id="waLink" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a></div><div><b>Information</b><p>Orders are confirmed by our team. Delivery timelines and charges are shared during confirmation.</p></div></footer>
+<div id="cartDrawer" class="drawer"><div class="drawer-head"><h3>Your cart</h3><button id="cartClose" class="x">×</button></div><div id="cartItems"></div><div class="cart-bottom"><div class="total"><span>Total</span><b id="cartTotal">₹0</b></div><button id="checkoutOpen" class="btn full">Proceed to checkout</button></div></div>
+<div id="checkoutModal" class="modal"><div class="modal-box"><button class="x modal-x" data-close="checkoutModal">×</button><p class="eyebrow">ONE LAST STEP</p><h2>Checkout</h2><form id="checkoutForm"><label>Your name<input name="name" required maxlength="80"></label><label>Mobile number<input name="phone" required inputmode="tel" pattern="[0-9+ -]{10,16}" maxlength="16"></label><label>Delivery address<textarea name="address" required maxlength="500"></textarea></label><label>Payment method<select name="payment"><option value="cod">Cash on Delivery</option></select></label><p class="muted small">Online payment will be enabled only after a secure payment provider is connected.</p><button class="btn full" type="submit">Place order</button></form><p id="checkoutMsg" class="small"></p></div></div>
+<div id="adminModal" class="modal"><div class="modal-box admin-box"><button class="x modal-x" data-close="adminModal">×</button><p class="eyebrow">STORE MANAGEMENT</p><h2>Admin</h2>
+<div id="adminLogin"><form id="loginForm"><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required></label><button class="btn full">Sign in</button></form></div>
+<div id="adminPanel" hidden><div class="admin-top"><span id="adminEmail"></span><button id="logout" class="outline">Sign out</button></div>
+<div class="tabs"><button class="tab active" data-tab="manageProducts">Products</button><button class="tab" data-tab="manageOrders">Orders</button><button class="tab" data-tab="manageSettings">Settings</button></div>
+<section id="manageProducts"><h3>Add / edit product</h3><form id="productForm" class="admin-form"><input type="hidden" name="id"><label>Product name<input name="name" required maxlength="120"></label><label>Price (₹)<input name="price" type="number" min="0" step="1" required></label><label>Category<input name="category" required maxlength="60"></label><label>Product photo<input name="photo_file" type="file" accept="image/*"><small class="muted">Upload photo from your phone (Supabase Storage required).</small></label><label>Or photo URL<input name="image_url" type="url" placeholder="https://…"></label><label>Description<textarea name="description" maxlength="1000"></textarea></label><label class="check"><input name="active" type="checkbox" checked> Visible in store</label><button class="btn">Save product</button><button id="cancelEdit" type="button" class="outline">Clear</button></form><div id="adminProducts"></div></section>
+<section id="manageOrders" hidden><h3>Customer orders</h3><div id="adminOrders"></div></section>
+<section id="manageSettings" hidden><h3>Store settings</h3><form id="settingsForm"><label>WhatsApp number<input name="whatsapp" inputmode="tel" placeholder="Country code + number"></label><label>Store email (optional)<input name="email" type="email"></label><label class="check"><input name="cod_enabled" type="checkbox"> Enable Cash on Delivery</label><label class="check"><input name="online_enabled" type="checkbox" disabled> Enable online payment (available after gateway integration)</label><button class="btn">Save settings</button></form><p class="muted small">Never enter bank account credentials, UPI PIN, OTP or private gateway keys here.</p></section>
+</div><p id="adminMsg" class="small"></p></div></div>
+<div id="toast" class="toast"></div>
+<button id="adminShortcut" class="admin-shortcut" aria-label="Admin login">Store admin</button>
+</body></html>
