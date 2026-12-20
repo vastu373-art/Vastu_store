@@ -46,4 +46,4 @@ async function adminSettings(){const {data}=await sb.from("store_settings").sele
 $("#settingsForm").onsubmit=async e=>{e.preventDefault();const f=e.target,v={whatsapp:f.elements.whatsapp.value,email:f.elements.email.value,cod_enabled:f.elements.cod_enabled.checked,online_enabled:false};const r=await sb.from("store_settings").update(v).eq("id",1);$("#adminMsg").textContent=r.error?"Settings save failed.":"Settings saved.";if(!r.error){await load();toast("Settings updated")}};
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["manageProducts","manageOrders","manageSettings"].forEach(id=>$("#"+id).hidden=id!==b.dataset.tab)});
 load();
-})();
+})(); 
