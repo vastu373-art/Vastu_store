@@ -1,74 +1,32 @@
-VASTU — Website project (COD starter)
+VASTU — COMPLETE STORE PROJECT (Supabase + static hosting)
 
-ISME KYA HAI
-- Preview mode: index.html?preview=1 (sample products only; no real orders)
-- Admin product photo upload from phone (Supabase Storage bucket: product-images)
-- Responsive VASTU storefront
-- Product search and category filter
-- Cart and COD checkout
-- Admin login, product add/edit/delete, orders view, contact/settings
-- Supabase database schema with Row Level Security policies
+FILES
+- index.html, styles.css, app.js: storefront, cart, checkout, customer order history, admin panel
+- config.js: Supabase project URL + publishable/anon key only
+- database_schema.sql: tables, RLS, storage buckets and customer order lookup function
 
-IMPORTANT — YE ZIP ABHI LIVE WEBSITE NAHI HAI.
-Live karne ke liye adult account holder ko hosting + Supabase project connect karna hoga.
-Is starter mein real online payment gateway abhi integrated nahi hai. COD flow included hai.
-Customer order data personal information hai; publish karne se pehle policies, privacy notice,
-delivery/return terms aur security testing zaroor karein. Is starter ko audited production
-e-commerce system na samjhein.
+FEATURES IN THIS BUILD
+- Product list, search, categories, details gallery, multiple photos and videos
+- Cart quantity +/- , remove, local auto-save across reloads
+- COD checkout, delivery fee and minimum order settings
+- Customer My Orders on the same browser/device using a private random tracking token
+- Admin login, product add/edit/hide/delete, media upload/remove, order list/status updates
+- Settings: WhatsApp, email, store address, delivery fee, minimum order, announcement, COD toggle
+- Mobile navigation and GPS address helper with Google Maps link
+- Online payment switch remains locked OFF because no gateway/server webhook has been integrated
 
-STEP 1 — SUPABASE (adult ki madad se)
-1. Supabase par adult apne control mein project banaye.
-2. SQL Editor mein database_schema.sql ka poora SQL run kare.
-3. Authentication > Users mein admin email create/invite kare; secure password adult set kare.
-4. Us admin user ka UUID copy karke SQL Editor mein ye query run kare:
-   insert into public.admins(user_id) values ('PASTE-ADMIN-USER-UUID');
-5. Project Settings > API se Project URL aur anon/public key lein.
-6. SQL schema mein product-images public bucket aur admin-only upload policies bhi included hain.
-7. config.js mein SUPABASE_URL aur SUPABASE_ANON_KEY replace karein.
-   Sirf anon/public key. service_role key kabhi bhi config.js ya chat mein nahi.
+INSTALL / UPDATE
+1. BACK UP the current GitHub repository and Supabase project first. Do not delete existing product rows or buckets.
+2. Review database_schema.sql, then run the complete SQL in Supabase SQL Editor. It uses CREATE IF NOT EXISTS / ALTER ADD COLUMN and policy replacements.
+3. Supabase Auth: create the store admin user. Copy its Auth UUID and run: INSERT INTO public.admins(user_id) VALUES ('YOUR-AUTH-UUID') ON CONFLICT DO NOTHING;
+4. Confirm config.js contains the correct project URL and publishable/anon key. Never use service_role/secret keys in browser files.
+5. Upload/replace all six project files in the GitHub Pages repository root.
+6. Test with a small sample product and a test COD order before sharing the store publicly.
 
-STEP 2 — WEBSITE HOSTING
-1. Adult GitHub account banaye/khole aur is ZIP ke files ek new repository mein upload kare.
-2. Hosting provider (e.g. GitHub Pages) mein repository se static site publish kare.
-3. Agar GitHub Pages use karte hain: repository Settings > Pages > Deploy from branch > main > /(root) > Save.
-4. Publish hone ke baad jo URL provider dikhaye wahi public website link hoga.
-5. GitHub Pages public website ke liye theek hai; production commerce ke liye security, privacy,
-   backups, monitoring, domain and legal requirements ko separately review karna chahiye.
-
-STEP 3 — FIRST ADMIN LOGIN
-1. Live website kholein, neeche "Store admin" dabayein.
-2. Supabase Auth admin email/password se login karein.
-3. Product add karein: name, price, category, image URL, description.
-4. Settings mein WhatsApp number aur COD setting update karein.
-5. Test order place karke Admin > Orders mein check karein. Test data delete karein.
-
-IMAGE NOTE
-Admin Product form mein phone se image file upload kar sakte hain (max 5 MB). Supabase Storage bucket
-product-images schema ke SQL se banega. Photo URL ka alternative bhi diya gaya hai.
-
-PAYMENT NOTE
-Online payment switch jaan-boojhkar disabled hai. Payment provider integration, server-side order
-verification, webhook signature verification, refund process aur adult-owned verified merchant
-account ke bina online payment enable na karein. UPI PIN, OTP, bank password ya card details
-website/admin notes/chat mein kabhi na daalein.
-
-CONTACT NOTE
-Pehle diya gaya WhatsApp number public website par dikh sakta hai. Publish karne se pehle confirm
-karein ki number business ke liye use karna safe/approved hai; Settings se badla ja sakta hai.
-
-LEGAL / CUSTOMER CARE
-Before launch, add actual shipping fees, delivery areas, return/refund policy, privacy policy,
-terms, business contact and applicable tax/business details. Never claim products or delivery
-guarantees that are not confirmed.
-
-
-PREVIEW KAISE DEKHEIN
-- index.html ko browser mein kholein aur URL ke end mein ?preview=1 lagayein.
-- Sample products sirf design preview ke liye hain; ye real inventory ya real prices nahi hain.
-- Preview mode mein order placement aur admin login jaan-boojhkar band hain.
-
-IMPORTANT PRICE / ORDER SAFETY
-Current starter public COD form se order request save karta hai. Before taking real payments or
-orders at scale, server-side price validation, rate limiting, privacy/terms, backups and security
-review are still required. Do not enable online payments until a verified adult-owned merchant
-account and server-side gateway/webhook verification are implemented.
+IMPORTANT LIMITS / PRODUCTION CHECKS
+- My Orders is device/browser-specific. Clearing browser storage or changing devices loses its local token; customers should keep their order reference. A full account-based order portal needs customer authentication/OTP.
+- GPS requires HTTPS and user permission. Customers can always type the address manually. Google Maps opens the captured coordinates.
+- COD checkout inserts the submitted cart total. For real commerce, add server-side price recalculation, spam/rate limiting and validation before accepting real orders.
+- Online payment is intentionally disabled. It requires an adult-owned verified merchant account, server-side order creation, signed webhook verification, refunds and reconciliation. Do not enter UPI PIN, OTP, bank password or gateway secret in this website.
+- Public customer data privacy, shipping, cancellation, returns/refunds, delivery charges, contact and tax/legal information must be reviewed before launch.
+- This package has been code-reviewed and syntax-checked, but it cannot be confirmed live until SQL is run and the website is tested against your actual Supabase project.

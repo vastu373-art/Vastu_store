@@ -17,9 +17,9 @@
 
 <header class="topbar">
   <a class="brand" href="#"><span class="brand-mark">V</span><span>VASTU<small>HOME • LIVING • DECOR</small></span></a>
-  <nav><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav id="mainNav"><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a><button id="myOrdersOpen" class="nav-action" type="button">My Orders</button></nav>
   <div class="head-actions">
-    <button id="cartOpen" class="outline">Cart <b id="cartCount">0</b></button>
+    <button id="myOrdersOpenMobile" class="outline" type="button">My Orders</button><button id="cartOpen" class="outline">Cart <b id="cartCount">0</b></button>
     <button id="menuBtn" class="menu">☰</button>
   </div>
 </header>
@@ -67,7 +67,7 @@
  </div>
  <div>
   <b>Contact</b>
-  <p id="footerPhone">Contact number will appear here</p>
+  <p id="footerPhone">Contact number will appear here</p><p id="footerAddress"></p>
   <a id="waLink" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
  </div>
  <div>
@@ -96,8 +96,10 @@
    <label>Your name<input name="name" required maxlength="80"></label>
    <label>Mobile number<input name="phone" required inputmode="tel" pattern="[0-9+ -]{10,16}" maxlength="16"></label>
    <label>Delivery address<textarea name="address" required maxlength="500"></textarea></label>
+   <button id="useLocation" type="button" class="outline">Use my current location (GPS)</button>
+   <p id="locationMsg" class="small muted"></p>
    <label>Payment method<select name="payment"><option value="cod">Cash on Delivery</option></select></label>
-   <p class="muted small">Online payment will be enabled only after a secure payment provider is connected.</p>
+   <p id="checkoutSummary" class="muted small"></p><p class="muted small">Online payment will remain unavailable until a secure payment provider is connected and verified.</p>
    <button class="btn full" type="submit">Place order</button>
   </form>
   <p id="checkoutMsg" class="small"></p>
@@ -109,6 +111,16 @@
  <div class="modal-box product-detail-box">
   <button class="x modal-x" data-close="productDetailModal">×</button>
   <div id="productDetailContent"></div>
+ </div>
+</div>
+
+<!-- Customer order history -->
+<div id="myOrdersModal" class="modal">
+ <div class="modal-box">
+  <button class="x modal-x" data-close="myOrdersModal">×</button>
+  <p class="eyebrow">ORDER HISTORY</p><h2>My Orders</h2>
+  <p class="muted small">Orders are available on this device using the private tracking code saved when you placed them.</p>
+  <div id="customerOrders"><p class="muted">No orders saved on this device yet.</p></div>
  </div>
 </div>
 
@@ -199,6 +211,18 @@
      <label>WhatsApp number
       <input name="whatsapp" inputmode="tel" placeholder="Country code + number">
      </label>
+     <label>Store address (optional)
+      <textarea name="store_address" maxlength="500"></textarea>
+     </label>
+     <label>Delivery charge (₹)
+      <input name="delivery_fee" type="number" min="0" step="1">
+     </label>
+     <label>Minimum order (₹)
+      <input name="minimum_order" type="number" min="0" step="1">
+     </label>
+     <label>Announcement (optional)
+      <input name="announcement" maxlength="180">
+     </label>
      <label>Store email (optional)
       <input name="email" type="email">
      </label>
@@ -210,7 +234,7 @@
      </label>
      <button class="btn">Save settings</button>
     </form>
-    <p class="muted small">Never enter bank account credentials, UPI PIN, OTP or private gateway keys here.</p>
+    <p class="muted small">Online payments are locked until a verified gateway and server-side verification are installed. Never enter UPI PIN, OTP, bank password or secret gateway keys here.</p>
    </section>
   </div>
   <p id="adminMsg" class="small"></p>
