@@ -117,3 +117,10 @@
   }
 }
 
+
+/* Complete storefront interaction states */
+.nav-action{border:0;background:transparent;color:var(--ink);cursor:pointer;padding:8px 0;font:inherit}
+.cart-row [data-qty]{border:1px solid var(--line);background:#fff;padding:3px 9px;margin-top:7px;cursor:pointer}
+.order-item select{padding:8px;border:1px solid var(--line);background:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:760px){.topbar{position:sticky}.topbar nav.mobile-open{display:flex;position:absolute;top:68px;left:0;right:0;background:#fbf8f2;border-bottom:1px solid var(--line);padding:18px 5%;flex-direction:column;gap:16px;z-index:10}.head-actions{gap:5px}.head-actions button{padding:9px 10px;font-size:12px}.nav-action{text-align:left}.admin-shortcut{bottom:8px;right:8px}.modal-box{padding:24px 18px}.order-item{overflow-wrap:anywhere}}
